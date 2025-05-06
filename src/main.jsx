@@ -1,13 +1,9 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "bulma/css/bulma.min.css";
-import "font-awesome/css/font-awesome.min.css";
-import App from "./App.jsx";
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { Routeur } from './Routeur.jsx';
 
-createRoot(document.getElementById("root")).render(
-    <StrictMode>
-        <div className="container">
-            <App />
-        </div>
-    </StrictMode>
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <Routeur />
+  </React.StrictMode>
 );
