@@ -5,12 +5,15 @@ import { Login } from "./Login.jsx";
 import { Signup } from "./Signup.jsx";
 import { Season } from "./Season.jsx";
 import { JouerEpisode } from "./JouerEpisode.jsx";
+import { About } from "./About.jsx";
+import { History } from "./History.jsx";
 import { useState, createContext, useEffect } from "react";
 
 export const tokenContexte = createContext();
 
 export function Routeur() {
   const [token, setToken] = useState("");
+  const [historique, setHistorique] = useState([]);
   const [isLoadingToken, setIsLoadingToken] = useState(true);
 
   useEffect(() => {
@@ -21,8 +24,23 @@ export function Routeur() {
     setIsLoadingToken(false);
   }, []);
 
+    useEffect(() => {
+    if (token) {
+      fetch("https://tvshowdbapi.herokuapp.com/user/history", {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+        .then((res) => res.ok ? res.json() : [])
+        .then((data) => setHistorique(data))
+        .catch(() => setHistorique([]));
+    }
+  }, [token]);
+
   const objetContexte = {
     token,
+    historique,
+    setHistorique,
     setToken: (nouveauToken) => {
       setToken(nouveauToken);
       if (nouveauToken) {
@@ -30,7 +48,8 @@ export function Routeur() {
       } else {
         localStorage.removeItem("token");
       }
-    }
+    },
+    setHistorique
   };
 
   if (isLoadingToken) {
@@ -49,6 +68,8 @@ export function Routeur() {
           <Route path="/details/:tvshowId" element={<Details />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/history" element={<History />} />
           <Route path="/seasons/:seasonId" element={<Season />} />
           <Route path="/jouerepisode/:episodeId" element={<JouerEpisode />} />
         </Routes>

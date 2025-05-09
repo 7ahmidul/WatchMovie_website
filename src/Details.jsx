@@ -84,7 +84,7 @@ export function Details() {
                 </section>
             )}
 
-            {detailsTvshow.seasons && detailsTvshow.seasons.length > 1 && (
+            {detailsTvshow.seasons && detailsTvshow.seasons.length > 0 && (
                 <section role="region" aria-label="Autres saisons">
                     <h2 className="title is-4 mt-6">Autres saisons</h2>
                     <div style={{ overflowX: "auto", display: "flex", paddingBottom: "1rem" }} role="list">

@@ -1,11 +1,13 @@
 import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { Menu } from "./MenuBar.jsx";
 import { Link } from "react-router-dom";
+import { tokenContexte } from "./Routeur.jsx";
 import "bulma/css/bulma.min.css";
 
 export function Season() {
     const params = useParams();
+    const { historique } = useContext(tokenContexte);
     const [seasonInfo, setSeasonInfo] = useState(null);
     const [currentPage, setCurrentPage] = useState(1);
     const epParPage = 8;
@@ -41,23 +43,26 @@ export function Season() {
             <h2 className="subtitle has-text-centered">S{String(seasonInfo.seasonNumber).padStart(2, '0')}</h2>
 
             <div className="columns is-multiline is-mobile">
-                {episodeActuelle.map((ep) => (
-                    <div key={ep.episodeId} className="column is-3-desktop is-4-tablet is-6-mobile">
-                        <Link to={`/jouerepisode/${ep.episodeId}`} aria-label={`Voir les détails de ${ep.episodeId}`}>
-                        <div className="card">
-                            <div className="card-image">
-                                <figure className="image is-4by3">
-                                    <img src={ep.imgURL} alt={ep.title} />
-                                </figure>
+                {episodeActuelle.map((ep) => {
+                    const estVisionne = historique.some(e => e.episodeId === ep.episodeId);
+                    return (
+                        <div key={ep.episodeId} className="column is-3-desktop is-4-tablet is-6-mobile">
+                            <Link to={`/jouerepisode/${ep.episodeId}`} aria-label={`Voir les détails de ${ep.episodeId}`}>
+                            <div className="card" style={{ opacity: estVisionne ? 0.4 : 1 }}>
+                                <div className="card-image">
+                                    <figure className="image is-4by3">
+                                        <img src={ep.imgURL} alt={ep.title} />
+                                    </figure>
+                                </div>
+                                <div className="card-content">
+                                    <p className="title is-6 has-text-centered">{ep.title}</p>
+                                    <p className="subtitle is-7 has-text-centered">{ep.number}</p>
+                                </div>
                             </div>
-                            <div className="card-content">
-                                <p className="title is-6 has-text-centered">{ep.title}</p>
-                                <p className="subtitle is-7 has-text-centered">{ep.number}</p>
-                            </div>
+                            </Link>
                         </div>
-                        </Link>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
 
             <nav className="pagination is-centered mt-4" role="navigation" aria-label="pagination">
