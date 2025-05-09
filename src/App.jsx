@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Home } from './Home.jsx';
+import { Menu } from "./MenuBar.jsx";
 import "bulma/css/bulma.min.css";
 
 function App() {
@@ -53,6 +54,7 @@ const tvshowsAffiches = filteredTvShows.slice(startIndex, endIndex);
 
 return (
   <>
+  <Menu />
 <div className="columns is-centered is-vcentered is-multiline mb-4">
   <div className="column is-narrow">
     <div className="field is-grouped is-align-items-center">

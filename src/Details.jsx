@@ -1,5 +1,7 @@
 import { useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { Menu } from "./MenuBar.jsx";
 import "bulma/css/bulma.min.css";
 
 export function Details() {
@@ -26,6 +28,8 @@ export function Details() {
     }
 
     return (
+        <>
+        <Menu />
         <main className="container mt-5" role="main">
             <div className="columns is-vcentered">
                 <div className="column is-5">
@@ -85,16 +89,8 @@ export function Details() {
                     <h2 className="title is-4 mt-6">Autres saisons</h2>
                     <div style={{ overflowX: "auto", display: "flex", paddingBottom: "1rem" }} role="list">
                         {detailsTvshow.seasons.map((season) => (
-                            <div
-                                key={season.seasonId}
-                                className="card mx-3"
-                                style={{
-                                    minWidth: "220px",
-                                    maxWidth: "240px",
-                                    height: "100%",
-                                }}
-                                role="listitem"
-                            >
+                            <div key={season.seasonId} className="card mx-3" style={{ minWidth: "220px", maxWidth: "240px", height: "100%", }} role="listitem">
+                                <Link to={`/seasons/${season.seasonId}`} aria-label={`Voir les détails de ${season.seasonId}`}>
                                 <div className="card-image">
                                     <figure className="image is-3by4">
                                         <img src={season.imgURL} alt={`Image de la saison ${season.number}`} />
@@ -106,11 +102,13 @@ export function Details() {
                                         {season.episodeCount} épisodes
                                     </p>
                                 </div>
+                                </Link>
                             </div>
                         ))}
                     </div>
                 </section>
             )}
         </main>
+        </>
     );
 }
